@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Super Snake Designer v2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="neon">
+  <div id="app">
+    <main class="game-area">
+      <div class="hud" aria-label="Placar">
+        <div class="hud-item">
+          <span class="hud-label">Pontuação</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Recorde</span>
+          <span class="hud-value" id="hud-highscore">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Velocidade</span>
+          <span class="hud-value" id="hud-speed">Normal</span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="game-canvas" width="560" height="560" aria-label="Tabuleiro do jogo Snake"></canvas>
+
+        <div class="overlay" id="game-overlay" hidden>
+          <div class="overlay-card">
+            <h2 class="overlay-title" id="overlay-title"></h2>
+            <p class="overlay-subtitle" id="overlay-subtitle"></p>
+            <button class="btn" id="btn-restart" type="button">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-controls" id="touch-controls">
+        <button class="touch-btn touch-up" type="button" data-dir="UP" aria-label="Mover para cima">&#9650;</button>
+        <button class="touch-btn touch-pause" type="button" data-action="pause" aria-label="Pausar ou retomar">II</button>
+        <button class="touch-btn touch-left" type="button" data-dir="LEFT" aria-label="Mover para a esquerda">&#9664;</button>
+        <button class="touch-btn touch-down" type="button" data-dir="DOWN" aria-label="Mover para baixo">&#9660;</button>
+        <button class="touch-btn touch-right" type="button" data-dir="RIGHT" aria-label="Mover para a direita">&#9654;</button>
+      </div>
+    </main>
+
+    <aside class="panel" id="designer-panel" aria-label="Designer">
+      <h1 class="panel-title">Super Snake <span>Designer</span> <small>v2</small></h1>
+
+      <section class="panel-section">
+        <h3 class="section-title">Skin</h3>
+        <div class="skin-cards" id="skin-cards"></div>
+      </section>
+
+      <section class="panel-section">
+        <h3 class="section-title">Cor da cobra</h3>
+        <div class="color-palette" id="color-palette"></div>
+      </section>
+
+      <section class="panel-section">
+        <h3 class="section-title">Velocidade</h3>
+        <div class="segmented" id="speed-options"></div>
+      </section>
+
+      <section class="panel-section">
+        <h3 class="section-title">Grid</h3>
+        <div class="segmented" id="grid-options"></div>
+      </section>
+
+      <p class="panel-hint">
+        <span>Setas / WASD</span> mover &middot; <span>Espaço</span> pausar &middot; <span>R</span> reiniciar
+      </p>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
